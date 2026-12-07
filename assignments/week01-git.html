@@ -56,30 +56,35 @@ git config --global user.email "you@example.com"</code></pre>
     </figure>
   <p>Then I tested the connection:</p>
   <pre><code>ssh -T git@github.com</code></pre>
-  <p>The first time, it asks whether to trust GitHub's server; I typed <code>yes</code>. If it works, GitHub replies with "Hi <em>username</em>! You've successfully authenticated".</p>
+  <p>The first time, it asks whether to trust GitHub's server; answer <code>yes</code>. GitHub replied:</p>
+  <pre><code>Hi thepillar! You've successfully authenticated, but GitHub does not provide shell access.</code></pre>
+  <p>That message means the key works.</p>
 
   <h3>Step 4: Create the repository</h3>
-  <p>On GitHub I clicked <strong>+</strong> &rarr; <strong>New repository</strong>, named it <code><span class="todo">username</span>.github.io</code>, set it to <strong>Public</strong>, and clicked <strong>Create repository</strong>.</p>
+  <p>On GitHub I clicked <strong>+</strong> &rarr; <strong>New repository</strong>, named it <code>thepillar.github.io</code> (my username followed by <code>.github.io</code>), left it <strong>Public</strong>, did <strong>not</strong> add a README, and clicked <strong>Create repository</strong>. I left the README off because my site files already existed on my computer, and an empty repository is easiest to push into.</p>
     <figure>
-      <img src="../images/assignments/git-new-repo.png" alt="GitHub new repository form filled in">
+      <img src="../images/assignments/git-new-repo.png" alt="GitHub new repository form with owner thepillar and name thepillar.github.io">
       <figcaption>Creating the repository</figcaption>
     </figure>
 
-  <h3>Step 5: Clone, add a file, commit and push</h3>
-  <p>Clone means downloading the repository to my computer:</p>
-  <pre><code>git clone git@github.com:<span class="todo">username</span>/<span class="todo">username</span>.github.io.git
-cd <span class="todo">username</span>.github.io</code></pre>
-  <p>After creating <code>index.html</code> inside the folder, I checked what Git saw:</p>
-  <pre><code>git status</code></pre>
-  <p>Then I staged the file, committed it with a message, and pushed it to GitHub:</p>
-  <pre><code>git add index.html
-git commit -m "Add home page"
-git push origin main</code></pre>
+  <h3>Step 5: Connect my folder, commit and push</h3>
+  <p>My site files were already in a folder called <code>portfolio-site</code>, so instead of cloning an empty repository I turned that folder into a Git repository and connected it to GitHub:</p>
+  <pre><code>cd ~/Desktop/portfolio-site
+git init -b main</code></pre>
+  <p><code>git init -b main</code> creates a new repository in the folder with a branch called <code>main</code>. Then I checked what Git saw, staged everything and made the first commit:</p>
+  <pre><code>git status
+git add .
+git commit -m "Add portfolio site: home, about, assignments and public speaking pages"</code></pre>
+  <p>Finally I linked the folder to my GitHub repository and pushed:</p>
+  <pre><code>git remote add origin git@github.com:thepillar/thepillar.github.io.git
+git push -u origin main</code></pre>
   <ul>
-    <li><code>git add</code> puts the file in the staging area (ready to be saved).</li>
+    <li><code>git add</code> puts files in the staging area (ready to be saved).</li>
     <li><code>git commit</code> saves a snapshot with a message describing the change.</li>
-    <li><code>git push</code> uploads my commits to GitHub.</li>
+    <li><code>git remote add origin</code> tells Git where my GitHub repository is.</li>
+    <li><code>git push -u origin main</code> uploads my commits; <code>-u</code> remembers the link, so next time <code>git push</code> is enough.</li>
   </ul>
+  <p><em>Starting from an empty folder instead?</em> Create the repository on GitHub, then <code>git clone git@github.com:username/username.github.io.git</code>, add your files inside it, and use the same <code>add</code>, <code>commit</code> and <code>push</code> commands.</p>
 
   <h3>Step 6: My commit history</h3>
   <pre><code>git log --oneline</code></pre>
@@ -90,8 +95,9 @@ git push origin main</code></pre>
     </figure>
 
     <h2>3. Problems and how I solved them</h2>
-    <p><strong>Problem:</strong> <span class="todo">FILL IN: what went wrong (paste the exact error)</span></p>
-    <p><strong>How I fixed it:</strong> <span class="todo">FILL IN</span></p>
+    <p><strong>Problem:</strong> When I first ran <code>git status</code> in my site folder, Git answered:</p>
+    <pre><code>fatal: not a git repository (or any of the parent directories): .git</code></pre>
+    <p><strong>How I fixed it:</strong> The folder had never been made into a repository. I ran <code>git init -b main</code> inside it, and after that <code>git status</code> listed my files.</p>
 
     <h2>4. What I learned</h2>
     <p>Git keeps a history of every change, so I can always go back and see what I did and why. GitHub stores that history online, which means my work is backed up and others can see it. Setting up an SSH key once saves me from typing my password on every push.</p>
