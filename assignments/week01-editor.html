@@ -42,7 +42,9 @@
     <tr><td>Live Server</td><td>Opens my page in the browser and refreshes it automatically every time I save, so I see changes immediately.</td></tr>
     <tr><td>Python and C/C++ extension packs</td><td>I already had these for my programming courses and for coaching the Rwanda Computing Olympiad. They give syntax highlighting, code completion and debugging in one editor.</td></tr>
   </table>
-  <p>To install an extension: click the Extensions icon (or <code>Ctrl + Shift + X</code>), search for its name, and click <strong>Install</strong>. To use Live Server, right-click <code>index.html</code> and choose <strong>Open with Live Server</strong>.</p>
+  <p>To install an extension: click the Extensions icon (or <code>Ctrl + Shift + X</code>), search for its name, and click <strong>Install</strong>. You can also install it from the terminal, which is what I did for Live Server:</p>
+  <pre><code>code --install-extension ritwickdey.LiveServer</code></pre>
+  <p>To use Live Server, right-click <code>index.html</code> and choose <strong>Open with Live Server</strong>, or click <strong>Go Live</strong> in the bottom status bar. The site opens at <code>http://127.0.0.1:5500</code> and reloads every time I save.</p>
 
   <h3>Step 4: Commit from the Source Control panel</h3>
   <ol>
@@ -63,8 +65,8 @@
     </figure>
 
     <h2>3. Problems and how I solved them</h2>
-    <p><strong>Problem:</strong> <span class="todo">FILL IN: what went wrong (paste the exact error)</span></p>
-    <p><strong>How I fixed it:</strong> <span class="todo">FILL IN</span></p>
+    <p><strong>Problem:</strong> I already had VS Code, but when I looked for <strong>Go Live</strong> in the status bar it was not there. My list of extensions (<code>code --list-extensions</code>) only had Python and C/C++ tools, so Live Server had never been installed.</p>
+    <p><strong>How I fixed it:</strong> I installed it with <code>code --install-extension ritwickdey.LiveServer</code> and reopened the folder. The <strong>Go Live</strong> button then appeared.</p>
 
     <h2>4. What I learned</h2>
     <p>I already used VS Code for Python and C++, but I learned that it can do much more: running Git from its terminal, committing from the Source Control panel without typing commands, and previewing a website live while I edit it. Keeping everything in one window makes me faster.</p>
@@ -73,7 +75,7 @@
   <ul>
     <li><a href="https://code.visualstudio.com/docs">VS Code documentation</a></li>
     <li><a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer">Live Server extension</a></li>
-    <li><span class="todo">FILL IN: any other tutorial or person who helped you</span></li>
+    <li>Steps drafted with help from Claude (AI assistant, Anthropic); checked and completed by me.</li>
   </ul>
   <footer>&copy; 2026 Fulgence NIYOMUKIZA</footer>
 </body>
