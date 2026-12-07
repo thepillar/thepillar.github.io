@@ -3,34 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Building this Website</title>
+  <meta name="description" content="How Fulgence NIYOMUKIZA built and published this website.">
+  <title>Building this website | Fulgence NIYOMUKIZA</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <nav>
-    <a href="../index.html">Home</a>
-    <a href="../about.html">About</a>
-    <a href="../assignments/week01-git.html">Git &amp; GitHub</a>
-    <a href="../assignments/week01-editor.html">Code Editor</a>
-    <a href="../assignments/week02-website.html">Building this Website</a>
-    <a href="../public-speaking.html">Public Speaking</a>
-  </nav>
-  <h1>Building this Website</h1>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">Fulgence <span>NIYOMUKIZA</span></a>
+      <nav class="site-nav" aria-label="Main menu">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../assignments/week01-git.html">Git &amp; GitHub</a>
+      <a href="../assignments/week01-editor.html">Code Editor</a>
+      <a href="../assignments/week02-website.html" class="active" aria-current="page">Building this Website</a>
+      <a href="../public-speaking.html">Public Speaking</a>
+      </nav>
+    </div>
+  </header>
 
-  <h2>1. The assignment</h2>
-  <p>Build a personal portfolio website with hand-written HTML and CSS, with six pages linked from one menu, and publish it online with GitHub Pages.</p>
+  <main>
+    <div class="doc">
+    <h1 class="page-title">Building this website</h1>
+    <p class="lead">How this site is organised, how I wrote it and how I published it with GitHub Pages.</p>
+    <div class="meta">
+      <div><span>Week:</span> 2</div>
+      <div><span>Tools:</span> HTML, CSS, GitHub Pages</div>
+      <div><span>Status:</span> Waiting for team review</div>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <ol>
+        <li><a href="#assignment">The assignment</a></li>
+        <li><a href="#steps">What I did</a></li>
+        <li><a href="#problems">Problems and how I solved them</a></li>
+        <li><a href="#learned">What I learned</a></li>
+        <li><a href="#references">Files and references</a></li>
+      </ol>
+    </nav>
 
-  <h2>2. What I did</h2>
+    <h2 id="assignment">1. The assignment</h2>
+    <p>Build a personal portfolio with hand-written HTML and CSS, with six pages linked from one menu, and publish it with GitHub Pages.</p>
 
-  <h3>Why hand-written HTML and CSS</h3>
-  <p>I chose hand-written HTML and CSS because it shows me exactly how a web page works, with nothing hidden by a framework or generator. It needs no installation beyond a code editor, GitHub Pages can publish it directly, and as a Computer Engineering student I want to understand the basics before using bigger tools.</p>
+    <h2 id="steps">2. What I did</h2>
+    <h3>Why hand-written HTML and CSS</h3>
+    <p>Writing HTML and CSS myself shows me exactly how a page works, with nothing hidden. I only need a code editor, GitHub Pages can publish it directly, and as a Computer Engineering student I want to understand the basics before I use bigger tools.</p>
 
-  <h3>How the site is organised</h3>
-  <pre><code>thepillar.github.io/
-├── index.html
+    <h3>How the site is organised</h3>
+    <pre><code>thepillar.github.io/
+├── index.html            home page
 ├── about.html
 ├── public-speaking.html
-├── style.css
+├── style.css             one stylesheet for all pages
 ├── assignments/
 │   ├── week01-git.html
 │   ├── week01-editor.html
@@ -38,75 +62,96 @@
 └── images/
     ├── assignments/
     └── public-speaking/</code></pre>
-  <ul>
-    <li><code>index.html</code> is the home page. GitHub Pages opens it first.</li>
-    <li><code>style.css</code> holds the styling for every page, so the look only has to be changed in one place.</li>
-    <li><code>assignments/</code> has one page per assignment. Pages there link to the stylesheet with <code>../style.css</code> because it is one folder up.</li>
-    <li><code>images/</code> keeps the pictures, split by section.</li>
-  </ul>
+    <ul>
+      <li><code>index.html</code> is the page GitHub Pages opens first.</li>
+      <li><code>style.css</code> styles every page, so I change the look in one place.</li>
+      <li>Pages in <code>assignments/</code> link to files one folder up with <code>../</code>, for example <code>../style.css</code>.</li>
+    </ul>
 
-  <h3>How I wrote the first page</h3>
-  <p>Every page starts with the same basic HTML structure, then the menu:</p>
-  <pre><code>&lt;!DOCTYPE html&gt;
+    <h3>How every page is built</h3>
+    <p>All pages share the same frame: a header with my name and the menu, the content in <code>&lt;main&gt;</code>, and a footer.</p>
+    <pre><code>&lt;!DOCTYPE html&gt;
 &lt;html lang="en"&gt;
 &lt;head&gt;
   &lt;meta charset="UTF-8"&gt;
-  &lt;title&gt;Home&lt;/title&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Home | Fulgence NIYOMUKIZA&lt;/title&gt;
   &lt;link rel="stylesheet" href="style.css"&gt;
 &lt;/head&gt;
 &lt;body&gt;
-  &lt;nav&gt;
-    &lt;a href="index.html"&gt;Home&lt;/a&gt;
-    &lt;a href="about.html"&gt;About&lt;/a&gt;
-    ...
-  &lt;/nav&gt;
+  &lt;header class="site-header"&gt;
+    &lt;a class="brand" href="index.html"&gt;Fulgence NIYOMUKIZA&lt;/a&gt;
+    &lt;nav class="site-nav"&gt;
+      &lt;a href="index.html" class="active"&gt;Home&lt;/a&gt;
+      &lt;a href="about.html"&gt;About&lt;/a&gt;
+      ...
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt; ...page content... &lt;/main&gt;
+  &lt;footer class="site-footer"&gt;...&lt;/footer&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre>
-  <p>I wrote <code>index.html</code> first in VS Code, opened it with Live Server, and watched the browser refresh each time I saved. Once the home page worked, I copied its structure for the other pages and only changed the content. For the pages inside <code>assignments/</code> I changed every link to start with <code>../</code>, because those pages are one folder deeper. Finally I moved all styling into <code>style.css</code> and added a round profile photo.</p>
+    <p>The <code>active</code> class marks the page you are on, so its menu button is highlighted. I wrote <code>index.html</code> first, previewed it with Live Server, then reused the same frame for the other pages.</p>
 
-  <h3>Resizing images</h3>
-  <p>Every image is kept under 300 kB so the site loads fast. I resized them with Microsoft Paint (<strong>Home &rarr; Resize</strong>) and checked the size in File Explorer. My profile photo is about 120 kB.</p>
+    <h3>Design</h3>
+    <p>My first version had a bright yellow background. It was hard to read, so I changed to a light off-white background with a dark blue header and kept gold as the accent colour. I also added cards on the home page, a facts box on the About page, and a small "On this page" menu on each assignment page. On phones the layout becomes one column.</p>
 
-  <h3>Publishing with GitHub Pages</h3>
-  <ol>
-    <li>Push all files to the <code>main</code> branch.</li>
-    <li>On GitHub, open the repository &rarr; <strong>Settings</strong> &rarr; <strong>Pages</strong>.</li>
-    <li>Under <strong>Source</strong> choose <strong>Deploy from a branch</strong>, then select <code>main</code> and <code>/ (root)</code>, and click <strong>Save</strong>.</li>
-    <li>After a minute or two the site is live at <a href="https://thepillar.github.io"><code>https://thepillar.github.io</code></a>.</li>
-  </ol>
+    <h3>Image sizes</h3>
+    <p>Every image is under 300 kB so the site loads fast. The biggest screenshot was about 400 kB, so I made it smaller (1280 px wide) before committing. You can do this in Paint with <strong>Home &rarr; Resize</strong>.</p>
+
+    <h3>Publishing with GitHub Pages</h3>
+    <ol>
+      <li>Push all files to the <code>main</code> branch.</li>
+      <li>On GitHub, open the repository, then <strong>Settings &rarr; Pages</strong>.</li>
+      <li>Under <strong>Source</strong> choose <strong>Deploy from a branch</strong>, select <code>main</code> and <code>/ (root)</code>, and click <strong>Save</strong>.</li>
+      <li>After a minute or two the site is live at <a href="https://thepillar.github.io">thepillar.github.io</a>.</li>
+    </ol>
+    <p>For a repository named <code>username.github.io</code>, GitHub had already selected <code>main</code> and <code>/ (root)</code> for me.</p>
     <figure>
-      <img src="../images/assignments/website-pages-settings.png" alt="GitHub Pages settings set to deploy from main branch root">
+      <img src="../images/assignments/website-pages-settings.png" alt="GitHub Pages settings: deploy from a branch, main, root">
       <figcaption>GitHub Pages settings</figcaption>
     </figure>
     <figure>
-      <img src="../images/assignments/website-live.png" alt="My website open in the browser at its public address">
-      <figcaption>The live site</figcaption>
+      <img src="../images/assignments/website-live.png" alt="My home page open at thepillar.github.io">
+      <figcaption>The live site at thepillar.github.io</figcaption>
     </figure>
 
-  <h3>What I would improve next</h3>
-  <ul>
-    <li>Make the menu work better on phones (a collapsible menu).</li>
-    <li>Add a projects page showing my programming work.</li>
-    <li>Choose a softer colour scheme that is easier to read.</li>
-  </ul>
+    <h3>What I would improve next</h3>
+    <ul>
+      <li>Add a projects page with my programming work.</li>
+      <li>Add photos from Toastmasters sessions.</li>
+      <li>Add a dark mode.</li>
+    </ul>
 
-  <h3>Feedback from my team</h3>
-  <p><em>Not yet reviewed. I have shared my site with my team and I am waiting for their feedback. Once I receive it, I will record here who reviewed it, what they said, and what I changed.</em></p>
+    <h3>Feedback from my team</h3>
+    <p class="note">Not reviewed yet. I shared my site with my team and I am waiting for their feedback. When I get it, I will write here who reviewed it, what they said and what I changed.</p>
 
-    <h2>3. Problems and how I solved them</h2>
-    <p><strong>Problem:</strong> My assignment pages showed broken image icons. I checked every link and image path in the site with a small script, and it reported files such as <code>../images/assignments/git-log-oneline.png</code> as missing: the pages pointed to screenshots I had not taken yet.</p>
-    <p><strong>How I fixed it:</strong> I took each screenshot, saved it in <code>images/assignments/</code> with exactly the name the page expects, kept each one under 300 kB, and committed them. The images then appeared both locally and on the live site.</p>
+    <h2 id="problems">3. Problems and how I solved them</h2>
+    <div class="problem">
+      <p><strong>Problem:</strong> My assignment pages showed broken image icons. I checked every link and image path, and files such as <code>../images/assignments/git-log-oneline.png</code> were missing: the pages pointed to screenshots I had not taken yet.</p>
+      <p><strong>Fix:</strong> I took each screenshot, saved it in <code>images/assignments/</code> with the exact name the page uses, kept it under 300 kB and committed it.</p>
+    </div>
+    <div class="problem" style="margin-top:14px">
+      <p><strong>Problem:</strong> One screenshot was saved in the wrong folder (<code>assignments/</code> instead of <code>images/assignments/</code>), so it did not show on the page.</p>
+      <p><strong>Fix:</strong> I moved it to <code>images/assignments/</code> and committed again.</p>
+    </div>
 
-    <h2>4. What I learned</h2>
-    <p>I learned how to organise a website into folders, how relative links work between them, and how one stylesheet can control the look of every page. I also learned that publishing a site with GitHub Pages is free and only takes a few clicks once the code is on GitHub.</p>
+    <h2 id="learned">4. What I learned</h2>
+    <p>I learned to organise a site in folders, how relative links like <code>../</code> work, and how one stylesheet controls every page. I also learned that a design must be easy to read first, which is why I changed my colours. Publishing with GitHub Pages is free and fast once the code is on GitHub.</p>
 
-  <h2>5. Files and references</h2>
-  <ul>
-    <li><a href="https://docs.github.com/en/pages">GitHub Pages documentation</a></li>
-    <li><a href="https://developer.mozilla.org/en-US/docs/Learn/HTML">MDN: Learn HTML</a></li>
-    <li>Page structure, CSS and step instructions drafted with Claude (AI assistant, Anthropic); edited and completed by me.</li>
-    <li>Screenshots taken on my own computer and GitHub account.</li>
-  </ul>
-  <footer>&copy; 2026 Fulgence NIYOMUKIZA</footer>
+    <h2 id="references">5. Files and references</h2>
+    <ul>
+      <li><a href="https://docs.github.com/en/pages">GitHub Pages documentation</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Learn/HTML">MDN: Learn HTML</a></li>
+      <li><a href="https://developer.mozilla.org/en-US/docs/Learn/CSS">MDN: Learn CSS</a></li>
+      <li>I used Claude (an AI assistant) to help with the page layout, the CSS and the wording.</li>
+    </ul>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Fulgence NIYOMUKIZA &middot; <a href="https://github.com/thepillar">github.com/thepillar</a>
+  </footer>
 </body>
 </html>

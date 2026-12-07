@@ -3,32 +3,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home</title>
+  <meta name="description" content="Personal documentation portfolio of Fulgence NIYOMUKIZA, Computer Engineering student.">
+  <title>Home | Fulgence NIYOMUKIZA</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="assignments/week01-git.html">Git &amp; GitHub</a>
-    <a href="assignments/week01-editor.html">Code Editor</a>
-    <a href="assignments/week02-website.html">Building this Website</a>
-    <a href="public-speaking.html">Public Speaking</a>
-  </nav>
-  <img class="profile" src="images/profile.jpg" alt="Photo of Fulgence Niyomukiza">
-  <h1>Hi, I'm Fulgence NIYOMUKIZA</h1>
-  <p>I am an enthusiastic and determined person who genuinely strives to achieve my goals, and my curiosity keeps me eager to learn something new. I am a Year 2 Computer Engineering student at the University of Rwanda, College of Science and Technology (Gikondo campus), and a coach in the Rwanda Computing Olympiad with the Rwanda Olympiad Foundation.</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Fulgence <span>NIYOMUKIZA</span></a>
+      <nav class="site-nav" aria-label="Main menu">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="about.html">About</a>
+      <a href="assignments/week01-git.html">Git &amp; GitHub</a>
+      <a href="assignments/week01-editor.html">Code Editor</a>
+      <a href="assignments/week02-website.html">Building this Website</a>
+      <a href="public-speaking.html">Public Speaking</a>
+      </nav>
+    </div>
+  </header>
 
-  <p>This website is my documentation portfolio. I use it to record everything I learn during the programme, step by step, so that someone else can repeat it.</p>
+  <main>
+    <section class="hero">
+      <img class="profile" src="images/profile.jpg" alt="Portrait photo of Fulgence NIYOMUKIZA">
+      <div>
+        <h1>Hi, I'm Fulgence NIYOMUKIZA</h1>
+        <p class="role">Computer Engineering student &middot; University of Rwanda</p>
+        <p>I am an enthusiastic and determined person. I work hard to reach my goals, and my curiosity always pushes me to learn something new.</p>
+        <p>I am in Year 2 of Computer Engineering at the College of Science and Technology (Gikondo campus), and I coach students for the Rwanda Computing Olympiad.</p>
+      </div>
+    </section>
 
-  <h2>Pages</h2>
-  <ul>
-    <li><a href="about.html">About me</a></li>
-    <li><a href="assignments/week01-git.html">Git and GitHub</a></li>
-    <li><a href="assignments/week01-editor.html">Code editor</a></li>
-    <li><a href="assignments/week02-website.html">Building this website</a></li>
-    <li><a href="public-speaking.html">Public speaking</a></li>
-  </ul>
-  <footer>&copy; 2026 Fulgence NIYOMUKIZA</footer>
+    <h2>What you will find here</h2>
+    <p>This site is where I document what I learn in the programme. Each page explains what I did step by step, so someone else can follow it.</p>
+
+    <div class="card-grid">
+      <a class="card" href="about.html">
+        <span class="tag">Me</span>
+        <h3>About me</h3>
+        <p>My background, studies, skills and interests.</p>
+      </a>
+      <a class="card" href="assignments/week01-git.html">
+        <span class="tag">Week 1</span>
+        <h3>Git &amp; GitHub</h3>
+        <p>Setting up Git, an SSH key and my first push.</p>
+      </a>
+      <a class="card" href="assignments/week01-editor.html">
+        <span class="tag">Week 1</span>
+        <h3>Code editor</h3>
+        <p>VS Code, Live Server and committing from the editor.</p>
+      </a>
+      <a class="card" href="assignments/week02-website.html">
+        <span class="tag">Week 2</span>
+        <h3>Building this website</h3>
+        <p>How the site is organised and published.</p>
+      </a>
+      <a class="card" href="public-speaking.html">
+        <span class="tag">Toastmasters</span>
+        <h3>Public speaking</h3>
+        <p>My notes from each Toastmasters session.</p>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Fulgence NIYOMUKIZA &middot; <a href="https://github.com/thepillar">github.com/thepillar</a>
+  </footer>
 </body>
 </html>

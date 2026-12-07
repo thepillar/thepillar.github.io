@@ -3,111 +3,152 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Git and GitHub</title>
+  <meta name="description" content="How Fulgence NIYOMUKIZA set up Git, an SSH key and GitHub.">
+  <title>Git and GitHub | Fulgence NIYOMUKIZA</title>
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <nav>
-    <a href="../index.html">Home</a>
-    <a href="../about.html">About</a>
-    <a href="../assignments/week01-git.html">Git &amp; GitHub</a>
-    <a href="../assignments/week01-editor.html">Code Editor</a>
-    <a href="../assignments/week02-website.html">Building this Website</a>
-    <a href="../public-speaking.html">Public Speaking</a>
-  </nav>
-  <h1>Week 1: Git and GitHub</h1>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">Fulgence <span>NIYOMUKIZA</span></a>
+      <nav class="site-nav" aria-label="Main menu">
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../assignments/week01-git.html" class="active" aria-current="page">Git &amp; GitHub</a>
+      <a href="../assignments/week01-editor.html">Code Editor</a>
+      <a href="../assignments/week02-website.html">Building this Website</a>
+      <a href="../public-speaking.html">Public Speaking</a>
+      </nav>
+    </div>
+  </header>
 
-  <h2>1. The assignment</h2>
-  <p>Create a GitHub account, install and configure Git, connect my computer to GitHub with an SSH key, create a repository named <code>username.github.io</code>, and push my first commit to it.</p>
+  <main>
+    <div class="doc">
+    <h1 class="page-title">Git and GitHub</h1>
+    <p class="lead">How I connected my computer to GitHub with an SSH key and pushed this website to a repository.</p>
+    <div class="meta">
+      <div><span>Week:</span> 1</div>
+      <div><span>Tools:</span> Git, Git Bash, GitHub</div>
+      <div><span>Status:</span> Done</div>
+    </div>
+    <nav class="toc" aria-label="On this page">
+      <strong>On this page</strong>
+      <ol>
+        <li><a href="#assignment">The assignment</a></li>
+        <li><a href="#steps">What I did</a></li>
+        <li><a href="#problems">Problems and how I solved them</a></li>
+        <li><a href="#learned">What I learned</a></li>
+        <li><a href="#references">Files and references</a></li>
+      </ol>
+    </nav>
 
-  <h2>2. What I did</h2>
+    <h2 id="assignment">1. The assignment</h2>
+    <p>Create a GitHub account, install and set up Git, connect my computer to GitHub with an SSH key, create a repository named <code>username.github.io</code>, and push my first commit to it.</p>
 
-  <p class="note"><em>I already had a GitHub account and Git installed before this assignment, so Steps 1 and 2 are written as instructions for someone starting from zero.</em></p>
+    <h2 id="steps">2. What I did</h2>
+    <p class="note">I already had a GitHub account and Git before this assignment, so steps 1 and 2 are written as instructions for someone starting from zero.</p>
 
-  <h3>Step 1: Create a GitHub account</h3>
-  <ol>
-    <li>Go to <a href="https://github.com">github.com</a> and click <strong>Sign up</strong>.</li>
-    <li>Enter your email, a strong password and a username, then verify your email.</li>
-    <li>Choose the username carefully: it becomes your website address, <code>https://username.github.io</code>. Use something short and professional, such as your name.</li>
-  </ol>
+    <h3>Step 1: Create a GitHub account</h3>
+    <ol>
+      <li>Go to <a href="https://github.com">github.com</a> and click <strong>Sign up</strong>.</li>
+      <li>Enter your email, a password and a username, then confirm your email.</li>
+      <li>Pick the username carefully. It becomes your website address: <code>https://username.github.io</code>. Mine is <code>thepillar</code>.</li>
+    </ol>
 
-  <h3>Step 2: Install and configure Git</h3>
-  <ol>
-    <li>Download Git for Windows from <a href="https://git-scm.com/downloads">git-scm.com/downloads</a>.</li>
-    <li>Run the installer and keep the default options. It also installs <strong>Git Bash</strong>, a terminal you can use for every command on this page.</li>
-    <li>Open Git Bash and check that Git is installed:</li>
-  </ol>
-  <pre><code>git --version</code></pre>
-  <p>It should print something like <code>git version 2.x.x</code>. Next, tell Git who you are, so every commit is labelled with your name and email. Use the same email as your GitHub account:</p>
-  <pre><code>git config --global user.name "Your Name"
+    <h3>Step 2: Install and set up Git</h3>
+    <ol>
+      <li>Download Git for Windows from <a href="https://git-scm.com/downloads">git-scm.com/downloads</a>.</li>
+      <li>Install it with the default options. This also installs <strong>Git Bash</strong>, the terminal used for all commands on this page.</li>
+      <li>Open Git Bash and check the version:</li>
+    </ol>
+    <pre><code>git --version</code></pre>
+    <p>Then tell Git your name and email. Every commit will carry them. Use the email of your GitHub account:</p>
+    <pre><code>git config --global user.name "Your Name"
 git config --global user.email "you@example.com"</code></pre>
-  <p>Check that the settings were saved:</p>
-  <pre><code>git config --global --list</code></pre>
+    <p>To check the settings:</p>
+    <pre><code>git config --global --list</code></pre>
 
-  <h3>Step 3: Create an SSH key and add it to GitHub</h3>
-  <p>An SSH key lets my computer talk to GitHub securely without typing my password every time. In Git Bash I generated a key (replace the email with your GitHub email):</p>
-  <pre><code>ssh-keygen -t ed25519 -C "you@example.com"</code></pre>
-  <p>I pressed Enter to accept the default location. This creates two files: a private key (<code>id_ed25519</code>), which stays on my computer, and a public key (<code>id_ed25519.pub</code>), which I give to GitHub. To show the public key:</p>
-  <pre><code>cat ~/.ssh/id_ed25519.pub</code></pre>
-  <p>I copied the output and went to GitHub &rarr; <strong>Settings</strong> &rarr; <strong>SSH and GPG keys</strong> &rarr; <strong>New SSH key</strong>, pasted it, and saved.</p>
+    <h3>Step 3: Create an SSH key and add it to GitHub</h3>
+    <p>An SSH key lets my computer talk to GitHub without typing a password each time. In Git Bash:</p>
+    <pre><code>ssh-keygen -t ed25519 -C "you@example.com"</code></pre>
+    <p>I pressed Enter to keep the default location. This makes two files:</p>
+    <ul>
+      <li><code>id_ed25519</code>: the private key. It stays on my computer and I never share it.</li>
+      <li><code>id_ed25519.pub</code>: the public key, which I give to GitHub.</li>
+    </ul>
+    <p>To print the public key:</p>
+    <pre><code>cat ~/.ssh/id_ed25519.pub</code></pre>
+    <p>I copied it, then on GitHub went to <strong>Settings &rarr; SSH and GPG keys &rarr; New SSH key</strong>, pasted it, named it "LENOVO laptop" and saved.</p>
     <figure>
-      <img src="../images/assignments/git-ssh-settings.png" alt="GitHub SSH and GPG keys settings page showing my new key">
-      <figcaption>My SSH key added on GitHub</figcaption>
+      <img src="../images/assignments/git-ssh-settings.png" alt="GitHub SSH and GPG keys page listing the key named LENOVO laptop">
+      <figcaption>My SSH key on GitHub</figcaption>
     </figure>
-  <p>Then I tested the connection:</p>
-  <pre><code>ssh -T git@github.com</code></pre>
-  <p>The first time, it asks whether to trust GitHub's server; answer <code>yes</code>. GitHub replied:</p>
-  <pre><code>Hi thepillar! You've successfully authenticated, but GitHub does not provide shell access.</code></pre>
-  <p>That message means the key works.</p>
+    <p>Then I tested the connection:</p>
+    <pre><code>ssh -T git@github.com</code></pre>
+    <p>The first time, it asks if you trust GitHub's server. Type <code>yes</code>. GitHub answered:</p>
+    <pre><code>Hi thepillar! You've successfully authenticated, but GitHub does not provide shell access.</code></pre>
+    <p>This means the key works.</p>
 
-  <h3>Step 4: Create the repository</h3>
-  <p>On GitHub I clicked <strong>+</strong> &rarr; <strong>New repository</strong>, named it <code>thepillar.github.io</code> (my username followed by <code>.github.io</code>), left it <strong>Public</strong>, did <strong>not</strong> add a README, and clicked <strong>Create repository</strong>. I left the README off because my site files already existed on my computer, and an empty repository is easiest to push into.</p>
+    <h3>Step 4: Create the repository</h3>
+    <p>On GitHub I clicked <strong>+ &rarr; New repository</strong> and named it <code>thepillar.github.io</code>. I kept it <strong>Public</strong> and did <strong>not</strong> add a README, because my files were already on my computer and an empty repository is easier to push into.</p>
     <figure>
       <img src="../images/assignments/git-new-repo.png" alt="GitHub new repository form with owner thepillar and name thepillar.github.io">
       <figcaption>Creating the repository</figcaption>
     </figure>
 
-  <h3>Step 5: Connect my folder, commit and push</h3>
-  <p>My site files were already in a folder called <code>portfolio-site</code>, so instead of cloning an empty repository I turned that folder into a Git repository and connected it to GitHub:</p>
-  <pre><code>cd ~/Desktop/portfolio-site
+    <h3>Step 5: Connect my folder, commit and push</h3>
+    <p>My site was already in a folder called <code>portfolio-site</code>, so I made that folder a Git repository instead of cloning:</p>
+    <pre><code>cd ~/Desktop/portfolio-site
 git init -b main</code></pre>
-  <p><code>git init -b main</code> creates a new repository in the folder with a branch called <code>main</code>. Then I checked what Git saw, staged everything and made the first commit:</p>
-  <pre><code>git status
+    <p>Then I checked the files, staged them and made the first commit:</p>
+    <pre><code>git status
 git add .
 git commit -m "Add portfolio site: home, about, assignments and public speaking pages"</code></pre>
-  <p>Finally I linked the folder to my GitHub repository and pushed:</p>
-  <pre><code>git remote add origin git@github.com:thepillar/thepillar.github.io.git
+    <p>Last, I linked the folder to GitHub and pushed:</p>
+    <pre><code>git remote add origin git@github.com:thepillar/thepillar.github.io.git
 git push -u origin main</code></pre>
-  <ul>
-    <li><code>git add</code> puts files in the staging area (ready to be saved).</li>
-    <li><code>git commit</code> saves a snapshot with a message describing the change.</li>
-    <li><code>git remote add origin</code> tells Git where my GitHub repository is.</li>
-    <li><code>git push -u origin main</code> uploads my commits; <code>-u</code> remembers the link, so next time <code>git push</code> is enough.</li>
-  </ul>
-  <p><em>Starting from an empty folder instead?</em> Create the repository on GitHub, then <code>git clone git@github.com:username/username.github.io.git</code>, add your files inside it, and use the same <code>add</code>, <code>commit</code> and <code>push</code> commands.</p>
+    <table>
+      <tr><th>Command</th><th>What it does</th></tr>
+      <tr><td><code>git init -b main</code></td><td>Makes the folder a repository with a branch called <code>main</code></td></tr>
+      <tr><td><code>git status</code></td><td>Shows which files changed</td></tr>
+      <tr><td><code>git add .</code></td><td>Stages all changes, ready to be saved</td></tr>
+      <tr><td><code>git commit -m "..."</code></td><td>Saves a snapshot with a message</td></tr>
+      <tr><td><code>git remote add origin ...</code></td><td>Tells Git where the GitHub repository is</td></tr>
+      <tr><td><code>git push -u origin main</code></td><td>Uploads the commits. <code>-u</code> remembers the link, so later <code>git push</code> is enough</td></tr>
+    </table>
+    <p><strong>Starting with an empty folder?</strong> Create the repository on GitHub first, then run <code>git clone git@github.com:username/username.github.io.git</code>, put your files inside, and use the same <code>add</code>, <code>commit</code> and <code>push</code> commands.</p>
 
-  <h3>Step 6: My commit history</h3>
-  <pre><code>git log --oneline</code></pre>
-  <p>This shows each commit on one line: a short ID and the message.</p>
+    <h3>Step 6: My commit history</h3>
+    <pre><code>git log --oneline</code></pre>
+    <p>This shows each commit on one line: a short ID and its message.</p>
     <figure>
-      <img src="../images/assignments/git-log-oneline.png" alt="Terminal output of git log --oneline listing my commits">
-      <figcaption>My commit history</figcaption>
+      <img src="../images/assignments/git-log-oneline.png" alt="Git Bash window showing git log --oneline with three commits">
+      <figcaption>My commit history in Git Bash</figcaption>
     </figure>
 
-    <h2>3. Problems and how I solved them</h2>
-    <p><strong>Problem:</strong> When I first ran <code>git status</code> in my site folder, Git answered:</p>
-    <pre><code>fatal: not a git repository (or any of the parent directories): .git</code></pre>
-    <p><strong>How I fixed it:</strong> The folder had never been made into a repository. I ran <code>git init -b main</code> inside it, and after that <code>git status</code> listed my files.</p>
+    <h2 id="problems">3. Problems and how I solved them</h2>
+    <div class="problem">
+      <p><strong>Problem:</strong> When I first ran <code>git status</code> in my site folder, Git said:</p>
+      <pre><code>fatal: not a git repository (or any of the parent directories): .git</code></pre>
+      <p><strong>Fix:</strong> The folder was never made into a repository. I ran <code>git init -b main</code> inside it, and then <code>git status</code> listed my files.</p>
+    </div>
 
-    <h2>4. What I learned</h2>
-    <p>Git keeps a history of every change, so I can always go back and see what I did and why. GitHub stores that history online, which means my work is backed up and others can see it. Setting up an SSH key once saves me from typing my password on every push.</p>
+    <h2 id="learned">4. What I learned</h2>
+    <p>Git keeps the history of every change, so I can always go back and see what I did. GitHub keeps that history online, so my work is backed up and others can see it. The SSH key took a few minutes to set up, but now I push without typing a password.</p>
 
-  <h2>5. Files and references</h2>
-  <ul>
-    <li><a href="https://git-scm.com/doc">Git documentation</a></li>
-    <li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">GitHub Docs: Connecting to GitHub with SSH</a></li>
-    <li>Steps drafted with help from Claude (AI assistant, Anthropic); checked and completed by me.</li>
-  </ul>
-  <footer>&copy; 2026 Fulgence NIYOMUKIZA</footer>
+    <h2 id="references">5. Files and references</h2>
+    <ul>
+      <li><a href="https://git-scm.com/doc">Git documentation</a></li>
+      <li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">GitHub Docs: Connecting to GitHub with SSH</a></li>
+      <li>Repository: <a href="https://github.com/thepillar/thepillar.github.io">github.com/thepillar/thepillar.github.io</a></li>
+      <li>I used Claude (an AI assistant) to help write and organise this page.</li>
+    </ul>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Fulgence NIYOMUKIZA &middot; <a href="https://github.com/thepillar">github.com/thepillar</a>
+  </footer>
 </body>
 </html>

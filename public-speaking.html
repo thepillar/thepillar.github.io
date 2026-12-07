@@ -3,35 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Public Speaking</title>
+  <meta name="description" content="Fulgence NIYOMUKIZA's Toastmasters public speaking journal.">
+  <title>Public Speaking | Fulgence NIYOMUKIZA</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="assignments/week01-git.html">Git &amp; GitHub</a>
-    <a href="assignments/week01-editor.html">Code Editor</a>
-    <a href="assignments/week02-website.html">Building this Website</a>
-    <a href="public-speaking.html">Public Speaking</a>
-  </nav>
-  <h1>Public Speaking</h1>
-  <p>My Toastmasters journal, newest session first.</p>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">Fulgence <span>NIYOMUKIZA</span></a>
+      <nav class="site-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="assignments/week01-git.html">Git &amp; GitHub</a>
+      <a href="assignments/week01-editor.html">Code Editor</a>
+      <a href="assignments/week02-website.html">Building this Website</a>
+      <a href="public-speaking.html" class="active" aria-current="page">Public Speaking</a>
+      </nav>
+    </div>
+  </header>
 
-  <!-- Copy this block for every new session and put the newest at the top -->
-  <h2>Session 1: Tuesday, 1 December 2026 &ndash; Ijwi Toastmasters</h2>
-  <p><strong>Theme:</strong> Eloquent speech</p>
-  <p><strong>My role:</strong> Audience member (my first Toastmasters session)</p>
-  <p><strong>What was taught:</strong> The session was about speaking eloquently. I learned the Toastmasters slogan, <em>"Toastmasters, where leaders are made"</em>, and two lessons from the speakers:</p>
-  <ul>
-    <li><strong>First speaker:</strong> "We listen to another person's life story in minutes, while they lived through it over many years." It reminded me to listen with respect.</li>
-    <li><strong>Second speaker:</strong> "We all have the privilege to love, but not the privilege to be loved. So if you find someone who loves you, take the risk and engage."</li>
-  </ul>
-  <p><strong>What I did:</strong> I attended as an audience member, listened to the prepared speeches and watched how the meeting is run, so that I understand the roles before I take one.</p>
-  <p><strong>Feedback I received:</strong> None yet, because I did not take a speaking role in this session.</p>
-  <p><strong>What I will practise next:</strong> Prepare and rehearse my Ice Breaker speech (a 4&ndash;6 minute introduction of myself), and volunteer for a role such as timer or Table Topics speaker at the next session.</p>
-  <hr>
-  <!-- End of block -->
-  <footer>&copy; 2026 Fulgence NIYOMUKIZA</footer>
+  <main>
+    <h1 class="page-title">Public speaking</h1>
+    <p class="lead">My Toastmasters journal. The newest session is at the top.</p>
+
+    <!-- Copy one <article> for every new session and put the newest at the top -->
+    <article class="card session">
+      <span class="tag">Session 1</span>
+      <h2>Ijwi Toastmasters: Eloquent speech</h2>
+      <p class="date">Tuesday, 1 December 2026</p>
+      <dl>
+        <dt>My role</dt>
+        <dd>Audience member. It was my first Toastmasters session.</dd>
+
+        <dt>What was taught</dt>
+        <dd>
+          The theme was eloquent speech. I learned the Toastmasters slogan:
+          <blockquote>Toastmasters, where leaders are made.</blockquote>
+          From the first speaker:
+          <blockquote>We listen to someone's life story in a few minutes, but they lived it over many years.</blockquote>
+          From the second speaker, an advice I kept:
+          <blockquote>We all have the privilege to love, but not the privilege to be loved. If you find someone who loves you, take the risk and engage.</blockquote>
+        </dd>
+
+        <dt>What I did</dt>
+        <dd>I listened to the speeches and watched how the meeting is run, so I understand the roles before I take one.</dd>
+
+        <dt>Feedback I received</dt>
+        <dd>None yet, because I did not have a speaking role.</dd>
+
+        <dt>Next, I will practise</dt>
+        <dd>Preparing my Ice Breaker speech (4&ndash;6 minutes about myself), and I will ask for a role such as timer or Table Topics speaker next time.</dd>
+      </dl>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Fulgence NIYOMUKIZA &middot; <a href="https://github.com/thepillar">github.com/thepillar</a>
+  </footer>
 </body>
 </html>
