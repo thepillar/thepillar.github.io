@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Git and GitHub</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../about.html">About</a>
+    <a href="../assignments/week01-git.html">Git &amp; GitHub</a>
+    <a href="../assignments/week01-editor.html">Code Editor</a>
+    <a href="../assignments/week02-website.html">Building this Website</a>
+    <a href="../public-speaking.html">Public Speaking</a>
+  </nav>
+  <h1>Week 1: Git and GitHub</h1>
+
+  <h2>1. The assignment</h2>
+  <p>Create a GitHub account, install and configure Git, connect my computer to GitHub with an SSH key, create a repository named <code>username.github.io</code>, and push my first commit to it.</p>
+
+  <h2>2. What I did</h2>
+
+  <p class="note"><em>I already had a GitHub account and Git installed before this assignment, so Steps 1 and 2 are written as instructions for someone starting from zero.</em></p>
+
+  <h3>Step 1: Create a GitHub account</h3>
+  <ol>
+    <li>Go to <a href="https://github.com">github.com</a> and click <strong>Sign up</strong>.</li>
+    <li>Enter your email, a strong password and a username, then verify your email.</li>
+    <li>Choose the username carefully: it becomes your website address, <code>https://username.github.io</code>. Use something short and professional, such as your name.</li>
+  </ol>
+
+  <h3>Step 2: Install and configure Git</h3>
+  <ol>
+    <li>Download Git for Windows from <a href="https://git-scm.com/downloads">git-scm.com/downloads</a>.</li>
+    <li>Run the installer and keep the default options. It also installs <strong>Git Bash</strong>, a terminal you can use for every command on this page.</li>
+    <li>Open Git Bash and check that Git is installed:</li>
+  </ol>
+  <pre><code>git --version</code></pre>
+  <p>It should print something like <code>git version 2.x.x</code>. Next, tell Git who you are, so every commit is labelled with your name and email. Use the same email as your GitHub account:</p>
+  <pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</code></pre>
+  <p>Check that the settings were saved:</p>
+  <pre><code>git config --global --list</code></pre>
+
+  <h3>Step 3: Create an SSH key and add it to GitHub</h3>
+  <p>An SSH key lets my computer talk to GitHub securely without typing my password every time. In Git Bash I generated a key (replace the email with your GitHub email):</p>
+  <pre><code>ssh-keygen -t ed25519 -C "you@example.com"</code></pre>
+  <p>I pressed Enter to accept the default location. This creates two files: a private key (<code>id_ed25519</code>), which stays on my computer, and a public key (<code>id_ed25519.pub</code>), which I give to GitHub. To show the public key:</p>
+  <pre><code>cat ~/.ssh/id_ed25519.pub</code></pre>
+  <p>I copied the output and went to GitHub &rarr; <strong>Settings</strong> &rarr; <strong>SSH and GPG keys</strong> &rarr; <strong>New SSH key</strong>, pasted it, and saved.</p>
+    <figure>
+      <img src="../images/assignments/git-ssh-settings.png" alt="GitHub SSH and GPG keys settings page showing my new key">
+      <figcaption>My SSH key added on GitHub</figcaption>
+    </figure>
+  <p>Then I tested the connection:</p>
+  <pre><code>ssh -T git@github.com</code></pre>
+  <p>The first time, it asks whether to trust GitHub's server; I typed <code>yes</code>. If it works, GitHub replies with "Hi <em>username</em>! You've successfully authenticated".</p>
+
+  <h3>Step 4: Create the repository</h3>
+  <p>On GitHub I clicked <strong>+</strong> &rarr; <strong>New repository</strong>, named it <code><span class="todo">username</span>.github.io</code>, set it to <strong>Public</strong>, and clicked <strong>Create repository</strong>.</p>
+    <figure>
+      <img src="../images/assignments/git-new-repo.png" alt="GitHub new repository form filled in">
+      <figcaption>Creating the repository</figcaption>
+    </figure>
+
+  <h3>Step 5: Clone, add a file, commit and push</h3>
+  <p>Clone means downloading the repository to my computer:</p>
+  <pre><code>git clone git@github.com:<span class="todo">username</span>/<span class="todo">username</span>.github.io.git
+cd <span class="todo">username</span>.github.io</code></pre>
+  <p>After creating <code>index.html</code> inside the folder, I checked what Git saw:</p>
+  <pre><code>git status</code></pre>
+  <p>Then I staged the file, committed it with a message, and pushed it to GitHub:</p>
+  <pre><code>git add index.html
+git commit -m "Add home page"
+git push origin main</code></pre>
+  <ul>
+    <li><code>git add</code> puts the file in the staging area (ready to be saved).</li>
+    <li><code>git commit</code> saves a snapshot with a message describing the change.</li>
+    <li><code>git push</code> uploads my commits to GitHub.</li>
+  </ul>
+
+  <h3>Step 6: My commit history</h3>
+  <pre><code>git log --oneline</code></pre>
+  <p>This shows each commit on one line: a short ID and the message.</p>
+    <figure>
+      <img src="../images/assignments/git-log-oneline.png" alt="Terminal output of git log --oneline listing my commits">
+      <figcaption>My commit history</figcaption>
+    </figure>
+
+    <h2>3. Problems and how I solved them</h2>
+    <p><strong>Problem:</strong> <span class="todo">FILL IN: what went wrong (paste the exact error)</span></p>
+    <p><strong>How I fixed it:</strong> <span class="todo">FILL IN</span></p>
+
+    <h2>4. What I learned</h2>
+    <p>Git keeps a history of every change, so I can always go back and see what I did and why. GitHub stores that history online, which means my work is backed up and others can see it. Setting up an SSH key once saves me from typing my password on every push.</p>
+
+  <h2>5. Files and references</h2>
+  <ul>
+    <li><a href="https://git-scm.com/doc">Git documentation</a></li>
+    <li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">GitHub Docs: Connecting to GitHub with SSH</a></li>
+    <li><span class="todo">FILL IN: any other tutorial or person who helped you</span></li>
+  </ul>
+  <footer>&copy; 2026 Fulgence NIYOMUKIZA</footer>
+</body>
+</html>

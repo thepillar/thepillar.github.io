@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Editor</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav>
+    <a href="../index.html">Home</a>
+    <a href="../about.html">About</a>
+    <a href="../assignments/week01-git.html">Git &amp; GitHub</a>
+    <a href="../assignments/week01-editor.html">Code Editor</a>
+    <a href="../assignments/week02-website.html">Building this Website</a>
+    <a href="../public-speaking.html">Public Speaking</a>
+  </nav>
+  <h1>Week 1: Code Editor</h1>
+
+  <h2>1. The assignment</h2>
+  <p>Install a code editor, open my repository in it, use its built-in terminal for Git, add a live preview extension, and make at least one commit from the Source Control panel.</p>
+
+  <h2>2. What I did</h2>
+
+  <p class="note"><em>VS Code was already installed on my computer (I use it for Python and C++), so Step 1 is written as instructions for someone installing it for the first time.</em></p>
+
+  <h3>Step 1: Install Visual Studio Code</h3>
+  <ol>
+    <li>Download VS Code from <a href="https://code.visualstudio.com">code.visualstudio.com</a>.</li>
+    <li>Run the installer. On the <strong>Select Additional Tasks</strong> screen, tick <strong>Add "Open with Code" action</strong> and <strong>Add to PATH</strong>, so you can open folders from the right-click menu and from the terminal.</li>
+    <li>Open a new terminal and check that it was installed:</li>
+  </ol>
+  <pre><code>code --version</code></pre>
+
+  <h3>Step 2: Open my repository and use the terminal</h3>
+  <p>I opened the repository with <strong>File &rarr; Open Folder</strong> and selected my <code>username.github.io</code> folder. I opened the built-in terminal with <strong>Terminal &rarr; New Terminal</strong> (or <code>Ctrl + `</code>) and ran Git from there:</p>
+  <pre><code>git status</code></pre>
+
+  <h3>Step 3: Extensions</h3>
+  <table>
+    <tr><th>Extension</th><th>Why I added it</th></tr>
+    <tr><td>Live Server</td><td>Opens my page in the browser and refreshes it automatically every time I save, so I see changes immediately.</td></tr>
+    <tr><td>Python and C/C++ extension packs</td><td>I already had these for my programming courses and for coaching the Rwanda Computing Olympiad. They give syntax highlighting, code completion and debugging in one editor.</td></tr>
+  </table>
+  <p>To install an extension: click the Extensions icon (or <code>Ctrl + Shift + X</code>), search for its name, and click <strong>Install</strong>. To use Live Server, right-click <code>index.html</code> and choose <strong>Open with Live Server</strong>.</p>
+
+  <h3>Step 4: Commit from the Source Control panel</h3>
+  <ol>
+    <li>Click the Source Control icon (or <code>Ctrl + Shift + G</code>).</li>
+    <li>Click <strong>+</strong> next to the changed file to stage it.</li>
+    <li>Type a commit message in the box at the top.</li>
+    <li>Click <strong>Commit</strong>, then <strong>Sync Changes</strong> to push to GitHub.</li>
+  </ol>
+    <figure>
+      <img src="../images/assignments/editor-source-control.png" alt="VS Code Source Control panel with a staged file and commit message">
+      <figcaption>Committing from the Source Control panel</figcaption>
+    </figure>
+
+  <h3>My workspace</h3>
+    <figure>
+      <img src="../images/assignments/editor-workspace.png" alt="VS Code with my site files open and the Live Server preview beside it">
+      <figcaption>My workspace with the site open</figcaption>
+    </figure>
+
+    <h2>3. Problems and how I solved them</h2>
+    <p><strong>Problem:</strong> <span class="todo">FILL IN: what went wrong (paste the exact error)</span></p>
+    <p><strong>How I fixed it:</strong> <span class="todo">FILL IN</span></p>
+
+    <h2>4. What I learned</h2>
+    <p>I already used VS Code for Python and C++, but I learned that it can do much more: running Git from its terminal, committing from the Source Control panel without typing commands, and previewing a website live while I edit it. Keeping everything in one window makes me faster.</p>
+
+  <h2>5. Files and references</h2>
+  <ul>
+    <li><a href="https://code.visualstudio.com/docs">VS Code documentation</a></li>
+    <li><a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer">Live Server extension</a></li>
+    <li><span class="todo">FILL IN: any other tutorial or person who helped you</span></li>
+  </ul>
+  <footer>&copy; 2026 Fulgence NIYOMUKIZA</footer>
+</body>
+</html>
